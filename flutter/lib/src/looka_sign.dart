@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -17,12 +17,18 @@ class LookaSign {
   /// Shows the signing page full screen and completes with the result.
   ///
   /// The `signUrl` comes from your server (it holds the API key). Confirm a signature on your server before acting on it.
-  static Future<SignResult> open(BuildContext context, SignRequest request) async {
+  /// [closeLabel] is read by screen readers on the close button.
+  static Future<SignResult> open(BuildContext context, SignRequest request, {String closeLabel = 'Close'}) async {
     final url = SignLink(request.host).prepare(request.signUrl, version);
     if (url == null) return const SignResult(SignStatus.error, reason: 'invalid_url');
-    final result = await Navigator.of(context).push<SignResult>(MaterialPageRoute(
+    final result = await Navigator.of(context).push<SignResult>(PageRouteBuilder<SignResult>(
       fullscreenDialog: true,
-      builder: (_) => LookaSignPage(request: request, url: url),
+      pageBuilder: (_, __, ___) => LookaSignPage(request: request, url: url, closeLabel: closeLabel),
+      transitionsBuilder: (_, animation, __, child) => SlideTransition(
+        position: Tween(begin: const Offset(0, 1), end: Offset.zero)
+            .animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
+        child: child,
+      ),
     ));
     return result ?? const SignResult(SignStatus.closed);
   }
@@ -30,10 +36,11 @@ class LookaSign {
 
 /// Full-screen signing page. Use [LookaSign.open] rather than this widget directly.
 class LookaSignPage extends StatefulWidget {
-  const LookaSignPage({super.key, required this.request, required this.url, this.controller});
+  const LookaSignPage({super.key, required this.request, required this.url, this.closeLabel = 'Close', this.controller});
 
   final SignRequest request;
   final Uri url;
+  final String closeLabel;
 
   /// For tests.
   final WebViewController? controller;
@@ -53,7 +60,7 @@ class _LookaSignPageState extends State<LookaSignPage> {
     super.initState();
     _controller
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(Colors.white)
+      ..setBackgroundColor(const Color(0xFFFFFFFF))
       ..addJavaScriptChannel('LookaSignBridge', onMessageReceived: _onMessage)
       ..setNavigationDelegate(NavigationDelegate(
         onNavigationRequest: _onNavigation,
@@ -103,23 +110,49 @@ class _LookaSignPageState extends State<LookaSignPage> {
           _finish(_session.result());
         }
       },
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        appBar: AppBar(
-          backgroundColor: Colors.white,
-          surfaceTintColor: Colors.white,
-          elevation: 0,
-          automaticallyImplyLeading: false,
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.close),
-              tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-              onPressed: () => _finish(_session.result()),
+      child: ColoredBox(
+        color: const Color(0xFFFFFFFF),
+        child: SafeArea(
+          child: Column(children: [
+            SizedBox(
+              height: 48,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Semantics(
+                  button: true,
+                  label: widget.closeLabel,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => _finish(_session.result()),
+                    child: const SizedBox(width: 48, height: 48, child: CustomPaint(painter: _CrossPainter())),
+                  ),
+                ),
+              ),
             ),
-          ],
+            Expanded(child: WebViewWidget(controller: _controller)),
+          ]),
         ),
-        body: SafeArea(top: false, child: WebViewWidget(controller: _controller)),
       ),
     );
   }
+}
+
+/// Close glyph, without depending on Material icons.
+class _CrossPainter extends CustomPainter {
+  const _CrossPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = const Color(0xFF333333)
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round;
+    final c = size.center(Offset.zero);
+    const d = 8.0;
+    canvas.drawLine(c + const Offset(-d, -d), c + const Offset(d, d), paint);
+    canvas.drawLine(c + const Offset(d, -d), c + const Offset(-d, d), paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
