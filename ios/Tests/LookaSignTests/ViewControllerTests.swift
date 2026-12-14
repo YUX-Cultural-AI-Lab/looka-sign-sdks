@@ -8,7 +8,7 @@ import XCTest
 @MainActor
 final class ViewControllerTests: XCTestCase {
     private func run(page script: String, request: SignRequest,
-                     after: ((LookaSignViewController) -> Void)? = nil) -> SignResult? {
+                     closeWhen: ((LookaSignViewController) -> Bool)? = nil) -> SignResult? {
         let window = UIWindow(frame: UIScreen.main.bounds)
         var result: SignResult?
         let done = expectation(description: "result")
@@ -19,10 +19,18 @@ final class ViewControllerTests: XCTestCase {
         window.rootViewController = UINavigationController(rootViewController: controller)
         window.makeKeyAndVisible()
         controller.loadViewIfNeeded()
-        if let after {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 12) { after(controller) }
+        if let closeWhen {
+            // Polls until the page is ready, then presses the close button.
+            Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { timer in
+                MainActor.assumeIsolated {
+                    guard closeWhen(controller) else { return }
+                    timer.invalidate()
+                    let close = controller.navigationItem.rightBarButtonItem!
+                    _ = close.target?.perform(close.action)
+                }
+            }
         }
-        wait(for: [done], timeout: 40)
+        wait(for: [done], timeout: 90)
         return result
     }
 
@@ -40,14 +48,8 @@ final class ViewControllerTests: XCTestCase {
         // JSON escapes "/" so the inner </script> does not end the page's script.
         let json = String(data: try! JSONSerialization.data(withJSONObject: [html]), encoding: .utf8)!
         let frame = String(json.dropFirst().dropLast())
-        var ran = false
         let r = run(page: "var f=document.createElement('iframe');f.srcdoc=\(frame);document.body.appendChild(f);",
-                    request: SignRequest(signUrl: url)) { controller in
-            ran = controller.webView?.title == "ran"
-            let close = controller.navigationItem.rightBarButtonItem!
-            _ = close.target?.perform(close.action)
-        }
-        XCTAssertTrue(ran, "the frame script did not run before closing")
+                    request: SignRequest(signUrl: url)) { $0.webView?.title == "ran" }
         XCTAssertEqual(r, SignResult(status: .closed))
     }
 
