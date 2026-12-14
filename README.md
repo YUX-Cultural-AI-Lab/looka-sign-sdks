@@ -5,11 +5,11 @@ Open-source SDKs for [LOOKA Sign](https://console.getlooka.com/docs/consent) con
 | Folder | Package | Status |
 |---|---|---|
 | `node` | `@getlooka/sign` (server) | 0.1.0 |
-| `android` | `com.getlooka:sign-android` | planned |
-| `ios` | Swift Package `LookaSign` | planned |
+| `android` | `com.getlooka:sign-android` | 0.1.0 |
+| `ios` | Swift Package `LookaSign` | 0.1.0 |
 | `flutter` | `looka_sign` | planned |
 | `react-native` | `@getlooka/sign-react-native` | planned |
 
-Mobile SDKs open the personal `signUrl` that **your server** creates; API keys never go in an app.
+Mobile SDKs follow the same [bridge contract](docs/bridge-v1.md) and open the personal `signUrl` that **your server** creates; API keys never go in an app.
 
 MIT
