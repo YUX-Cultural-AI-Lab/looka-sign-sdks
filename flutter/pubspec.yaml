@@ -2,8 +2,8 @@ name: looka_sign
 description: Open a LOOKA Sign consent signing link in your Flutter app and get the result.
 version: 0.1.1
 homepage: https://developers.getlooka.com/docs/consent
-repository: https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks/tree/main/flutter
-issue_tracker: https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks/issues
+repository: https://github.com/getlooka/looka-sign-sdks/tree/main/flutter
+issue_tracker: https://github.com/getlooka/looka-sign-sdks/issues
 topics: [consent, e-signature, webview]
 
 environment:
