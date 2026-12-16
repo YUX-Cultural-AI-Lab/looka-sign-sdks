@@ -44,7 +44,7 @@ mavenPublishing {
     pom {
         name.set("LOOKA Sign for Android")
         description.set("Opens a LOOKA Sign consent signing link full screen and returns the result.")
-        url.set("https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks")
+        url.set("https://github.com/getlooka/looka-sign-sdks")
         licenses {
             license {
                 name.set("MIT")
@@ -59,9 +59,9 @@ mavenPublishing {
             }
         }
         scm {
-            url.set("https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks")
-            connection.set("scm:git:https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks.git")
-            developerConnection.set("scm:git:ssh://git@github.com/YUX-Cultural-AI-Lab/looka-sign-sdks.git")
+            url.set("https://github.com/getlooka/looka-sign-sdks")
+            connection.set("scm:git:https://github.com/getlooka/looka-sign-sdks.git")
+            developerConnection.set("scm:git:ssh://git@github.com/getlooka/looka-sign-sdks.git")
         }
     }
 }

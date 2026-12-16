@@ -6,11 +6,11 @@
   "author": "LOOKA (https://getlooka.com)",
   "homepage": "https://developers.getlooka.com/docs/consent",
   "bugs": {
-    "url": "https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks/issues"
+    "url": "https://github.com/getlooka/looka-sign-sdks/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks.git",
+    "url": "git+https://github.com/getlooka/looka-sign-sdks.git",
     "directory": "react-native"
   },
   "keywords": [

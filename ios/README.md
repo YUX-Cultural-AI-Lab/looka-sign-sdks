@@ -2,7 +2,7 @@
 
 Opens a LOOKA Sign signing link full screen and returns the result. Swift, iOS 14+, no dependencies.
 
-Swift Package Manager: add `https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks` from version `0.1.0`, product
+Swift Package Manager: add `https://github.com/getlooka/looka-sign-sdks` from version `0.1.0`, product
 `LookaSign`.
 
 ## Use
