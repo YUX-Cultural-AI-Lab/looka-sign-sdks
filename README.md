@@ -12,4 +12,4 @@ Open-source SDKs for [LOOKA Sign](https://console.getlooka.com/docs/consent) con
 
 Mobile SDKs follow the same [bridge contract](docs/bridge-v1.md) and open the personal `signUrl` that **your server** creates; API keys never go in an app.
 
-MIT
+Changes: [CHANGELOG](CHANGELOG.md). License: MIT.
