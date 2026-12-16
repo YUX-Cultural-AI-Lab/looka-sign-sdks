@@ -5,21 +5,44 @@
   "license": "MIT",
   "author": "LOOKA (https://getlooka.com)",
   "homepage": "https://console.getlooka.com/docs/consent",
-  "bugs": { "url": "https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks/issues" },
-  "repository": { "type": "git", "url": "https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks.git", "directory": "node" },
-  "keywords": ["looka", "consent", "e-signature", "webhooks"],
-  "engines": { "node": ">=18" },
+  "bugs": {
+    "url": "https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks.git",
+    "directory": "node"
+  },
+  "keywords": [
+    "looka",
+    "consent",
+    "e-signature",
+    "webhooks"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "type": "module",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
   "types": "./dist/esm/index.d.ts",
   "exports": {
     ".": {
-      "import": { "types": "./dist/esm/index.d.ts", "default": "./dist/esm/index.js" },
-      "require": { "types": "./dist/cjs/index.d.ts", "default": "./dist/cjs/index.js" }
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
     }
   },
-  "files": ["dist", "README.md", "LICENSE"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json",
@@ -30,5 +53,7 @@
     "@types/node": "^20.11.0",
     "typescript": "^5.4.0"
   },
-  "publishConfig": { "access": "public" }
+  "publishConfig": {
+    "access": "public"
+  }
 }

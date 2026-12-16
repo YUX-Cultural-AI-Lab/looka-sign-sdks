@@ -5,13 +5,29 @@
   "license": "MIT",
   "author": "LOOKA (https://getlooka.com)",
   "homepage": "https://console.getlooka.com/docs/consent",
-  "bugs": { "url": "https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks/issues" },
-  "repository": { "type": "git", "url": "https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks.git", "directory": "react-native" },
-  "keywords": ["react-native", "looka", "consent", "e-signature"],
+  "bugs": {
+    "url": "https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks.git",
+    "directory": "react-native"
+  },
+  "keywords": [
+    "react-native",
+    "looka",
+    "consent",
+    "e-signature"
+  ],
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "react-native": "src/index.tsx",
-  "files": ["lib", "src", "README.md", "LICENSE"],
+  "files": [
+    "lib",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "rm -rf lib && tsc -p tsconfig.json",
@@ -30,5 +46,7 @@
     "react-native-webview": "^13.15.0",
     "typescript": "^5.4.0"
   },
-  "publishConfig": { "access": "public" }
+  "publishConfig": {
+    "access": "public"
+  }
 }
