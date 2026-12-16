@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "description": "LOOKA Sign server SDK: create signature requests and verify webhooks.",
   "license": "MIT",
+  "author": "LOOKA (https://getlooka.com)",
   "homepage": "https://console.getlooka.com/docs/consent",
+  "bugs": { "url": "https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks/issues" },
   "repository": { "type": "git", "url": "https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks.git", "directory": "node" },
   "keywords": ["looka", "consent", "e-signature", "webhooks"],
   "engines": { "node": ">=18" },
@@ -27,5 +29,6 @@
   "devDependencies": {
     "@types/node": "^20.11.0",
     "typescript": "^5.4.0"
-  }
+  },
+  "publishConfig": { "access": "public" }
 }
