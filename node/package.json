@@ -4,7 +4,7 @@
   "description": "LOOKA Sign server SDK: create signature requests and verify webhooks.",
   "license": "MIT",
   "author": "LOOKA (https://getlooka.com)",
-  "homepage": "https://console.getlooka.com/docs/consent",
+  "homepage": "https://developers.getlooka.com/docs/consent",
   "bugs": {
     "url": "https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks/issues"
   },

@@ -1,6 +1,6 @@
 # LOOKA Sign SDKs
 
-Open-source SDKs for [LOOKA Sign](https://console.getlooka.com/docs/consent) consent signing.
+Open-source SDKs for [LOOKA Sign](https://developers.getlooka.com/docs/consent) consent signing.
 
 | Folder | Package | Status |
 |---|---|---|

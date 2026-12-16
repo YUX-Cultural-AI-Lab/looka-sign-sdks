@@ -1,6 +1,6 @@
 # @getlooka/sign
 
-Server SDK for [LOOKA Sign](https://console.getlooka.com/docs/consent): create signature requests and verify webhooks.
+Server SDK for [LOOKA Sign](https://developers.getlooka.com/docs/consent): create signature requests and verify webhooks.
 Node 18+, no dependencies, ESM and CommonJS.
 
 ```bash
