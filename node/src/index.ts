@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 export const DEFAULT_BASE_URL = 'https://api.getlooka.com';
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 
 /** Request status; an expired request is read from `expiresAt`. */
 export type RequestStatus = 'PENDING' | 'SENT' | 'FAILED' | 'SIGNED' | 'CANCELLED';
