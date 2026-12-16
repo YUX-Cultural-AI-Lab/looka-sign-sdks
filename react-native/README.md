@@ -1,6 +1,6 @@
 # @getlooka/sign-react-native
 
-Opens a [LOOKA Sign](https://console.getlooka.com/docs/consent) signing link in your React Native app and returns the
+Opens a [LOOKA Sign](https://developers.getlooka.com/docs/consent) signing link in your React Native app and returns the
 result. Built on `react-native-webview`.
 
 ```bash

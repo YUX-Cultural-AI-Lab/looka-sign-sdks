@@ -1,6 +1,6 @@
 # looka_sign
 
-Opens a [LOOKA Sign](https://console.getlooka.com/docs/consent) signing link full screen in your Flutter app and
+Opens a [LOOKA Sign](https://developers.getlooka.com/docs/consent) signing link full screen in your Flutter app and
 returns the result. Android and iOS, built on `webview_flutter`.
 
 ```yaml

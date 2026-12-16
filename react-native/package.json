@@ -4,7 +4,7 @@
   "description": "Open a LOOKA Sign consent signing link in your React Native app and get the result.",
   "license": "MIT",
   "author": "LOOKA (https://getlooka.com)",
-  "homepage": "https://console.getlooka.com/docs/consent",
+  "homepage": "https://developers.getlooka.com/docs/consent",
   "bugs": {
     "url": "https://github.com/YUX-Cultural-AI-Lab/looka-sign-sdks/issues"
   },
