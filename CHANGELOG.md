@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- `@getlooka/sign`, `@getlooka/sign-react-native`, `looka_sign`: documentation links now point to
+  developers.getlooka.com. No code change.
+
 ## 0.1.0 — first public release
 
 - `@getlooka/sign` (Node): signature requests, reminders, cancellation, `isSigned`, webhook verification.

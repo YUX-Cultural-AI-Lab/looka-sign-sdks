@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-const String sdkVersion = '0.1.0';
+const String sdkVersion = '0.1.1';
 const String defaultHost = 'consent.getlooka.com';
 
 /// How the signing screen ended. A hint for your UI: confirm [SignStatus.signed] on your server.

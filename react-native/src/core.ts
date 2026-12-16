@@ -1,6 +1,6 @@
 // Pure logic of the bridge v1 (no React Native import): links, messages, result.
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 export const DEFAULT_HOST = 'consent.getlooka.com';
 
 /** How the signing screen ended. A hint for your UI: confirm `signed` on your server. */
