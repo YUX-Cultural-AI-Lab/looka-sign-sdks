@@ -6,6 +6,12 @@ Open-source SDKs for [LOOKA Sign](https://consent.getlooka.com): consent forms t
 
 LOOKA Sign lets a team write a consent form once, share it by link or by request, and collect signatures with a complete record. Each signature keeps its own copy of the document as it was signed, the answers field by field, a signed PDF and two hashes. Changing the document later never changes a signature already received.
 
+<p align="center">
+  <img src="docs/images/mobile-form.png" alt="Signing page on a phone: participant information and consent choices" width="260">
+  &nbsp;
+  <img src="docs/images/mobile-doc.png" alt="Signing page on a phone: the consent text adapted to the screen" width="260">
+</p>
+
 ### Use cases
 
 - **Research and ethics review**: informed consent before a study, an interview or a recording, with dated and versioned forms you can show to an ethics committee, a partner or a reviewer.
@@ -22,6 +28,8 @@ LOOKA Sign lets a team write a consent form once, share it by link or by request
 - **Investigator signature**: a principal investigator countersigns the document before it can be deployed.
 - On a phone, the signing page shows the document as text adapted to the screen.
 
+![The editor: a research consent form with its fields](docs/images/editor.png)
+
 ### Working as a team
 
 - An **organization** with roles: Owner, Admin, Editor, Developer and Viewer.
@@ -29,12 +37,16 @@ LOOKA Sign lets a team write a consent form once, share it by link or by request
 - **Folders** to group documents. A **restricted folder** is only visible to the people listed, as Viewer or Editor; API keys and webhooks only see it when an administrator allows them.
 - **Branding**: a main colour and a logo for the organization's signing pages.
 
+![Folders, one of them restricted](docs/images/folders.png)
+
 ### Collecting signatures
 
 - A public link anyone can sign, or signing **by invitation only**.
 - Signature **requests by email**, with **reminders**, or links you pass yourself.
-- A **signatures dashboard** per document: status of each request, reminders sent, answers, and exports: **Excel**, all signed **PDFs in a ZIP**, and **Google Sheets** sync.
+- A **signatures dashboard** per document: status of each request, reminders sent, answers, and exports: **Excel** and all signed **PDFs in a ZIP**.
 - **Back to draft** takes a document off signing; signatures already received stay.
+
+![The signatures dashboard of a document, with Excel and PDF exports](docs/images/dashboard.png)
 
 ### For developers
 
@@ -42,6 +54,8 @@ LOOKA Sign lets a team write a consent form once, share it by link or by request
 - **Webhooks** signed with HMAC-SHA256 for every event (signed, expired, countersigned…).
 - **Sign in your page**: open the signing page above your site, or in a webview in your app.
 - The SDKs below wrap all of this.
+
+Screenshots show a demo document with fictitious participants.
 
 Documentation: [developers.getlooka.com](https://developers.getlooka.com/docs/consent/quickstart)
 
