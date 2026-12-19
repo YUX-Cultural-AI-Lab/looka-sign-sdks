@@ -1,0 +1,20 @@
+{
+  "name": "looka-sign-skills",
+  "interface": {
+    "displayName": "LOOKA Sign"
+  },
+  "plugins": [
+    {
+      "name": "looka-sign",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
