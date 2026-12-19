@@ -45,6 +45,12 @@ if (await looka.signatureRequests.isSigned(requestId)) { /* start the interview 
 
 or with the `signature.completed` webhook.
 
+## Test mode
+
+Develop with a test key (`lk_test_…`, created in LOOKA Sign Settings): same documents and calls, but emails only
+go to members of your organization (`emailSkipped` otherwise), nothing counts in your plan and everything is
+erased after 30 days. Requests and webhook events carry `livemode: false`.
+
 ## Verify webhooks
 
 Pass the **raw** body, exactly as received:

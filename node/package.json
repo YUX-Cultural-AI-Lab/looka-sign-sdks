@@ -1,6 +1,6 @@
 {
   "name": "@getlooka/sign",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "LOOKA Sign server SDK: create signature requests and verify webhooks.",
   "license": "MIT",
   "author": "LOOKA (https://getlooka.com)",
