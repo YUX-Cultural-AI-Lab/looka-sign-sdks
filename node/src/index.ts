@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 export const DEFAULT_BASE_URL = 'https://api.getlooka.com';
-export const VERSION = '0.1.1';
+export const VERSION = '0.2.0';
 
 /** Request status; an expired request is read from `expiresAt`. */
 export type RequestStatus = 'PENDING' | 'SENT' | 'FAILED' | 'SIGNED' | 'CANCELLED';
@@ -46,6 +46,41 @@ export interface SignatureRequest {
   lockPrefill: boolean;
   /** True when this call created the request, false when it already existed for this `externalRef`. */
   created?: boolean;
+}
+
+/** A field of a document; `config` holds its options (choices, optional, multiline). */
+export interface DocumentField {
+  key: string;
+  type: 'name' | 'email' | 'phone' | 'text' | 'calendar' | 'checkbox' | 'signature' | string;
+  label: string;
+  page: number;
+  order: number;
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+  config?: Record<string, unknown>;
+}
+
+export interface ConsentDocument {
+  id: string;
+  name: string;
+  description?: string;
+  language?: string;
+  /** Only a deployed document can be signed. */
+  deployed: boolean;
+  deployedAt?: string;
+  createdAt: string;
+  updatedAt?: string;
+  signatureCount: number;
+  signUrl?: string;
+  invitedOnly: boolean;
+  folderId?: string;
+  /** What signers see, when it differs from `name`. */
+  publicTitle?: string;
+  tags: string[];
+  /** Returned by `documents.get` only. */
+  fields?: DocumentField[];
 }
 
 export type WebhookEventType = 'signature.completed' | 'investigator.signed' | 'request.expired' | 'ping';
@@ -95,6 +130,7 @@ export class LookaSignWebhookError extends Error {
 }
 
 export class LookaSign {
+  readonly documents: Documents;
   readonly signatureRequests: SignatureRequests;
   readonly webhooks = webhooks;
   private readonly baseUrl: string;
@@ -109,6 +145,7 @@ export class LookaSign {
     const f = options.fetch ?? globalThis.fetch;
     if (!f) throw new Error('LookaSign: fetch is not available (Node 18+ required)');
     this.fetchImpl = f.bind(globalThis);
+    this.documents = new Documents(this);
     this.signatureRequests = new SignatureRequests(this);
   }
 
@@ -153,6 +190,25 @@ export class LookaSign {
       throw new LookaSignError(problem?.detail ?? problem?.title ?? `HTTP ${response.status}`, response.status,
         problem?.code ?? null, retryAfter, problem);
     }
+  }
+}
+
+export class Documents {
+  constructor(private readonly client: LookaSign) {}
+
+  /** Active documents of your organization, newest first. `tag` and `q` (part of the name) ignore case. */
+  list(filter: { q?: string; deployed?: boolean; tag?: string } = {}): Promise<ConsentDocument[]> {
+    const query = new URLSearchParams();
+    if (filter.q) query.set('q', filter.q);
+    if (filter.deployed !== undefined) query.set('deployed', String(filter.deployed));
+    if (filter.tag) query.set('tag', filter.tag);
+    const q = query.toString();
+    return this.client.request<ConsentDocument[]>('GET', `/documents${q ? '?' + q : ''}`).then(r => r.data);
+  }
+
+  /** One document with its fields. */
+  get(documentId: string): Promise<ConsentDocument> {
+    return this.client.request<ConsentDocument>('GET', `/documents/${segment(documentId)}`).then(r => r.data);
   }
 }
 

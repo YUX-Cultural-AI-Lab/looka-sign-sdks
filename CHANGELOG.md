@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- `@getlooka/sign`: `documents.list({ q, deployed, tag })` and `documents.get(id)`, with tags and fields.
+  Other packages are unchanged.
+
 ## 0.1.1
 
 - `@getlooka/sign`, `@getlooka/sign-react-native`, `looka_sign`: documentation links now point to

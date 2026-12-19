@@ -47,6 +47,20 @@ test('retries a GET after 429 with Retry-After, not a create without externalRef
   assert.equal(once.calls.length, 1);
 });
 
+test('lists documents by tag and reads one with its fields', async () => {
+  const fetch = fakeFetch([
+    { status: 200, body: [{ id: 'd1', tags: ['Terrain'] }] },
+    { status: 200, body: [] },
+    { status: 200, body: { id: 'd1', fields: [{ key: 'k', type: 'text' }] } },
+  ]);
+  const sign = new LookaSign({ apiKey: 'k', fetch });
+  assert.deepEqual((await sign.documents.list({ tag: 'Terrain', deployed: false }))[0].tags, ['Terrain']);
+  await sign.documents.list();
+  assert.equal((await sign.documents.get('a/b')).fields[0].type, 'text');
+  assert.deepEqual(fetch.calls.map(c => c.url.replace('https://api.getlooka.com/consent/v1', '')),
+    ['/documents?deployed=false&tag=Terrain', '/documents', '/documents/a%2Fb']);
+});
+
 test('ids are encoded in paths', async () => {
   const fetch = fakeFetch([{ status: 200, body: [] }]);
   await new LookaSign({ apiKey: 'k', fetch, baseUrl: 'http://localhost:8080/' }).signatureRequests.list('a/b', { externalRef: 'x y' });
