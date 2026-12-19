@@ -1,6 +1,7 @@
 # @getlooka/sign
 
-Server SDK for [LOOKA Sign](https://developers.getlooka.com/docs/consent): create signature requests and verify webhooks.
+Server SDK for [LOOKA Sign](https://developers.getlooka.com/docs/consent): read your documents, create signature requests
+and verify webhooks.
 Node 18+, no dependencies, ESM and CommonJS.
 
 ```bash
@@ -11,6 +12,13 @@ npm install @getlooka/sign
 
 Your API key (`lk_live_…`) creates requests for your organization. Never ship it in a web page or a mobile app:
 the SDK refuses to run in a browser. Your server creates the request and gives your app only the personal `signUrl`.
+
+## Find a document
+
+```ts
+const documents = await looka.documents.list({ tag: 'field-study', deployed: true });
+const { fields } = await looka.documents.get(documents[0].id); // fields: key, type, label, position
+```
 
 ## Create a request for an app
 
