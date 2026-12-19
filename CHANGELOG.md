@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+
+- `@getlooka/sign`: test mode (`lk_test_…` keys), with `livemode` on requests and webhook events and
+  `emailSkipped` on requests. Other packages are unchanged.
+
 ## 0.2.0
 
 - `@getlooka/sign`: `documents.list({ q, deployed, tag })` and `documents.get(id)`, with tags and fields.

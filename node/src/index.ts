@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 export const DEFAULT_BASE_URL = 'https://api.getlooka.com';
-export const VERSION = '0.2.0';
+export const VERSION = '0.3.0';
 
 /** Request status; an expired request is read from `expiresAt`. */
 export type RequestStatus = 'PENDING' | 'SENT' | 'FAILED' | 'SIGNED' | 'CANCELLED';
@@ -44,6 +44,10 @@ export interface SignatureRequest {
   createdAt: string;
   signatureId?: string;
   lockPrefill: boolean;
+  /** `false` when created with a test key (`lk_test_…`). */
+  livemode: boolean;
+  /** Test mode: no email was sent, the recipient is not a member of your organization. */
+  emailSkipped?: boolean;
   /** True when this call created the request, false when it already existed for this `externalRef`. */
   created?: boolean;
 }
@@ -90,13 +94,15 @@ export interface WebhookEvent<T = Record<string, unknown>> {
   type: WebhookEventType | string;
   createdAt: string;
   organizationId: string;
+  /** `false` for test-mode events (only sent to test addresses). */
+  livemode: boolean;
   /** Sample event sent by "Test" in the console. */
   test?: boolean;
   data: T;
 }
 
 export interface LookaSignOptions {
-  /** API key `lk_live_…`: keep it on your server. */
+  /** API key `lk_live_…` (or `lk_test_…` for test mode): keep it on your server. */
   apiKey: string;
   baseUrl?: string;
   /** Per-call timeout in milliseconds (default 30 s). */
