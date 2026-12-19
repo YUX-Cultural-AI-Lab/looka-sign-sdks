@@ -1,0 +1,25 @@
+{
+  "name": "looka-sign",
+  "description": "Agent skills to integrate LOOKA Sign: signature requests, webhooks and signing inside your product.",
+  "version": "0.1.0",
+  "author": {
+    "name": "LOOKA",
+    "url": "https://github.com/getlooka"
+  },
+  "homepage": "https://developers.getlooka.com/docs/consent/build-with-ai",
+  "repository": "https://github.com/getlooka/looka-sign-sdks",
+  "license": "MIT",
+  "keywords": [
+    "looka",
+    "consent",
+    "e-signature",
+    "webhooks"
+  ],
+  "skills": [
+    "./skills/looka-sign-integrate",
+    "./skills/looka-sign-requests",
+    "./skills/looka-sign-webhooks",
+    "./skills/looka-sign-embed",
+    "./skills/looka-sign-best-practices"
+  ]
+}

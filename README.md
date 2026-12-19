@@ -59,6 +59,16 @@ Screenshots show a demo document with fictitious participants.
 
 Documentation: [developers.getlooka.com](https://developers.getlooka.com/docs/consent/quickstart)
 
+## Build with AI
+
+Install the agent skills so Claude Code, Cursor or Codex write the integration from our guides:
+
+```bash
+npx skills add getlooka/looka-sign-sdks
+```
+
+Details: [developers.getlooka.com](https://developers.getlooka.com/docs/consent/build-with-ai). Without skills, point your agent to https://developers.getlooka.com/llms.txt.
+
 ## Packages
 
 | Folder | Package | Version |
